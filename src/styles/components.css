@@ -36,6 +36,7 @@
   text-transform: uppercase;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
 }
 .section-label::before {
@@ -53,6 +54,7 @@
   margin-bottom: var(--space-md);
   line-height: var(--lh-tight);
   font-weight: 400;
+  text-align: center;
 }
 .section-title .accent { color: var(--gold); }
 
@@ -66,6 +68,9 @@
   margin-bottom: var(--space-xl);
   line-height: var(--lh-loose);
   font-weight: 300;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
 
 /* ─── CONTENT BLOCK ─── */
@@ -98,6 +103,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: var(--space-md);
+  justify-items: center;
 }
 .doctrine-card {
   background: linear-gradient(145deg, var(--bg-card) 0%, rgba(12, 30, 44, 0.6) 100%);
@@ -522,28 +528,34 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  justify-content: center;
 }
 .sub-nav::-webkit-scrollbar { display: none; }
 .sub-nav-btn {
   background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
-  padding: 12px 20px;
+  padding: 14px 24px;
   font-family: var(--font-display);
   font-size: var(--fs-small);
   letter-spacing: var(--ls-normal);
   color: var(--text-muted);
   cursor: pointer;
-  transition: all var(--duration-fast);
+  transition: all var(--duration-fast) var(--ease-smooth);
   white-space: nowrap;
+  text-transform: uppercase;
+  font-weight: 400;
 }
 .sub-nav-btn:hover {
-  color: var(--gold);
+  color: var(--gold-bright);
   border-bottom-color: var(--gold-dim);
+  transform: scale(1.05);
+  text-shadow: 0 0 12px rgba(201, 166, 107, 0.4);
 }
 .sub-nav-btn.active {
   color: var(--gold);
   border-bottom-color: var(--gold);
+  font-weight: 700;
 }
 
 .tab-content { display: none; }
@@ -731,17 +743,25 @@
   font-size: 12px;
   letter-spacing: 2px;
   cursor: pointer;
-  transition: all var(--duration-fast);
+  transition: all 0.25s var(--ease-smooth);
   border-radius: 4px;
+  text-transform: uppercase;
+  font-weight: 400;
 }
 .juke-btn:hover {
   background: linear-gradient(145deg, var(--gold-bright) 0%, var(--gold) 100%);
-  box-shadow: 0 0 16px var(--gold);
-  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(201, 166, 107, 0.6);
+  transform: scale(1.08);
+  animation: btn-pulse 0.6s ease-in-out infinite;
 }
 .juke-btn.active {
   background: var(--paper);
-  box-shadow: 0 0 24px var(--gold-bright);
+  box-shadow: 0 0 28px var(--gold-bright);
+  font-weight: 700;
+}
+@keyframes btn-pulse {
+  0%, 100% { transform: scale(1.08); }
+  50% { transform: scale(1.12); }
 }
 
 /* ─── SEARCH/FILTER ─── */
@@ -779,12 +799,21 @@
   letter-spacing: 2px;
   color: var(--gold);
   cursor: pointer;
-  transition: all var(--duration-fast);
+  transition: all 0.25s var(--ease-smooth);
+  text-transform: uppercase;
+  font-weight: 400;
 }
-.filter-btn:hover,
+.filter-btn:hover {
+  background: rgba(201, 166, 107, 0.25);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  transform: scale(1.06);
+  box-shadow: 0 0 12px rgba(201, 166, 107, 0.3);
+}
 .filter-btn.active {
-  background: rgba(201, 166, 107, 0.2);
+  background: rgba(201, 166, 107, 0.25);
   border-color: var(--gold);
+  font-weight: 700;
 }
 
 /* ─── ACCORDION ─── */
@@ -888,6 +917,42 @@
 .calc-total-value {
   font-size: var(--fs-h3);
   color: var(--gold-bright);
+}
+/* ─── GLOBAL BUTTON ENHANCEMENTS ─── */
+button {
+  text-transform: uppercase;
+}
+button:active {
+  transform: scale(0.97) !important;
+}
+
+/* ─── CENTERED GRIDS ─── */
+.stat-grid {
+  justify-items: center;
+}
+.voice-grid {
+  justify-items: center;
+}
+
+/* ─── DOCTRINE CARDS FILL WIDTH ─── */
+.doctrine-card {
+  width: 100%;
+}
+
+/* ─── CONTENT BLOCK CENTERING ─── */
+.content-block-title {
+  justify-content: center;
+}
+
+/* ─── NAV ITEMS (SIDEBAR) ─── */
+.nav-item {
+  text-transform: uppercase;
+}
+.nav-item:hover {
+  transform: scale(1.03);
+}
+.nav-item.active {
+  font-weight: 700;
 }
 
 /* ═══════════════════════════════════════════════════════════════════

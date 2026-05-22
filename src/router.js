@@ -109,10 +109,130 @@ export class Router {
     const genreEl = this.container.querySelector('#juke-genre');
     if (!btns.length || !titleEl) return;
 
+    // Web Audio context (lazy init on first user gesture)
+    let audioCtx = null;
+    let currentLoop = null;
+    let isPlaying = false;
+
+    // Genre sound definitions — notes as frequencies (Hz)
+    const genres = {
+      JAZZ: {
+        wave: 'triangle',
+        notes: [261.6, 311.1, 349.2, 392.0, 440.0, 349.2, 311.1, 261.6],
+        tempo: 320,
+        gain: 0.12,
+        filterFreq: 800,
+        detune: 5,
+      },
+      SYNTH: {
+        wave: 'sawtooth',
+        notes: [164.8, 196.0, 220.0, 261.6, 329.6, 261.6, 220.0, 196.0],
+        tempo: 200,
+        gain: 0.08,
+        filterFreq: 1200,
+        detune: 15,
+      },
+      SOUL: {
+        wave: 'sine',
+        notes: [293.7, 349.2, 392.0, 440.0, 523.3, 440.0, 392.0, 349.2],
+        tempo: 280,
+        gain: 0.14,
+        filterFreq: 1000,
+        detune: 3,
+      },
+      ORCH: {
+        wave: 'triangle',
+        notes: [196.0, 246.9, 293.7, 349.2, 392.0, 440.0, 392.0, 349.2],
+        tempo: 400,
+        gain: 0.10,
+        filterFreq: 2000,
+        detune: 8,
+      },
+      'LO-FI': {
+        wave: 'sine',
+        notes: [220.0, 261.6, 293.7, 329.6, 293.7, 261.6, 220.0, 196.0],
+        tempo: 350,
+        gain: 0.11,
+        filterFreq: 600,
+        detune: 2,
+      },
+      BOSSA: {
+        wave: 'triangle',
+        notes: [329.6, 392.0, 440.0, 523.3, 587.3, 523.3, 440.0, 392.0],
+        tempo: 260,
+        gain: 0.12,
+        filterFreq: 900,
+        detune: 4,
+      },
+    };
+
+    const playNote = (ctx, freq, startTime, duration, config) => {
+      const osc = ctx.createOscillator();
+      const gainNode = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+
+      osc.type = config.wave;
+      osc.frequency.setValueAtTime(freq, startTime);
+      osc.detune.setValueAtTime(config.detune, startTime);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(config.filterFreq, startTime);
+      filter.Q.setValueAtTime(1, startTime);
+
+      // ADSR envelope
+      gainNode.gain.setValueAtTime(0, startTime);
+      gainNode.gain.linearRampToValueAtTime(config.gain, startTime + 0.04);
+      gainNode.gain.setValueAtTime(config.gain * 0.8, startTime + duration * 0.3);
+      gainNode.gain.linearRampToValueAtTime(0, startTime + duration - 0.02);
+
+      osc.connect(filter);
+      filter.connect(gainNode);
+      gainNode.connect(ctx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+    };
+
+    const playSequence = (genreName) => {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      // Stop previous loop
+      if (currentLoop) {
+        clearTimeout(currentLoop);
+        currentLoop = null;
+      }
+      isPlaying = true;
+
+      const config = genres[genreName] || genres.JAZZ;
+      const noteDuration = config.tempo / 1000;
+      let loopCount = 0;
+
+      const loop = () => {
+        if (!isPlaying || loopCount > 3) return; // Play 4 loops then stop
+        const now = audioCtx.currentTime;
+        config.notes.forEach((freq, i) => {
+          playNote(audioCtx, freq, now + i * noteDuration, noteDuration * 0.9, config);
+          // Add subtle harmony note (fifth above, quieter)
+          if (i % 2 === 0) {
+            playNote(audioCtx, freq * 1.5, now + i * noteDuration, noteDuration * 0.7, {
+              ...config,
+              gain: config.gain * 0.3,
+            });
+          }
+        });
+        loopCount++;
+        currentLoop = setTimeout(loop, config.notes.length * config.tempo);
+      };
+      loop();
+    };
+
     btns.forEach(btn => {
       btn.addEventListener('click', () => {
         btns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+
+        // Fade text transition
         titleEl.style.opacity = '0';
         genreEl.style.opacity = '0';
         setTimeout(() => {
@@ -121,10 +241,14 @@ export class Router {
           titleEl.style.opacity = '1';
           genreEl.style.opacity = '1';
         }, 200);
-        // Randomize waveform
+
+        // Randomize waveform bars
         this.container.querySelectorAll('.wave-bar').forEach(bar => {
           bar.style.animationDuration = (0.7 + Math.random() * 0.7) + 's';
         });
+
+        // Play audio
+        playSequence(btn.textContent.trim());
       });
     });
   }
