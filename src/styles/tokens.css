@@ -1,0 +1,83 @@
+/* ═══════════════════════════════════════════════════════════════════
+   — N o K — DESIGN TOKENS
+   Brand: Noir-Luxe Prohibition-Era Speakeasy
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── BRAND COLORS ─── */
+  --navy: #0C1E2C;
+  --navy-deep: #050E15;
+  --burgundy: #5B1F2B;
+  --burgundy-deep: #3A1218;
+  --gold: #C9A66B;
+  --gold-bright: #E5C893;
+  --gold-dim: #8A6F42;
+  --slate: #2E3A46;
+  --ink: #1A1410;
+  --paper: #E8DCC4;
+  --blood: #722121;
+  --smoke: rgba(232, 220, 196, 0.04);
+
+  /* ─── SEMANTIC COLORS ─── */
+  --bg-primary: var(--navy-deep);
+  --bg-secondary: var(--navy);
+  --bg-card: rgba(46, 58, 70, 0.3);
+  --bg-card-hover: rgba(91, 31, 43, 0.2);
+  --border-subtle: rgba(201, 166, 107, 0.15);
+  --border-gold: rgba(201, 166, 107, 0.3);
+  --border-blood: rgba(114, 33, 33, 0.5);
+  --text-primary: var(--paper);
+  --text-secondary: rgba(232, 220, 196, 0.7);
+  --text-muted: rgba(232, 220, 196, 0.5);
+  --text-accent: var(--gold);
+
+  /* ─── TYPOGRAPHY ─── */
+  --font-display: 'Special Elite', 'Courier New', monospace;
+  --font-body: 'Cormorant Garamond', 'Georgia', serif;
+  --font-mono: 'Courier New', monospace;
+
+  --fs-hero: clamp(60px, 14vw, 160px);
+  --fs-h1: clamp(36px, 5vw, 64px);
+  --fs-h2: clamp(28px, 4vw, 48px);
+  --fs-h3: clamp(22px, 3vw, 32px);
+  --fs-h4: clamp(18px, 2vw, 24px);
+  --fs-body: clamp(15px, 1.4vw, 17px);
+  --fs-small: clamp(12px, 1.2vw, 14px);
+  --fs-label: 11px;
+  --fs-micro: 10px;
+
+  --lh-tight: 1.1;
+  --lh-normal: 1.6;
+  --lh-loose: 1.8;
+
+  --ls-wide: 6px;
+  --ls-normal: 3px;
+  --ls-tight: 1px;
+
+  /* ─── SPACING ─── */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 60px;
+  --space-2xl: 80px;
+  --space-3xl: 120px;
+
+  /* ─── LAYOUT ─── */
+  --sidebar-width: 280px;
+  --container-max: 1100px;
+  --border-radius: 2px;
+
+  /* ─── TRANSITIONS ─── */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 800ms;
+
+  /* ─── SHADOWS ─── */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(201, 166, 107, 0.15);
+  --shadow-glow-gold: 0 0 30px rgba(201, 166, 107, 0.3);
+  --shadow-glow-burgundy: 0 0 30px rgba(91, 31, 43, 0.3);
+}

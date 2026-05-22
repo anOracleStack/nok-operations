@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0C1E2C">
+  <meta name="description" content="— N o K — Organized Operations | The complete operating bible for a noir speakeasy music machine. After 3. You know the knock.">
+  <title>— N o K — | Organized Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗝️</text></svg>">
+</head>
+<body>
+
+  <!-- ═══ PRELOADER — THE LOCKED DOOR ═══ -->
+  <div id="preloader">
+    <div class="door" id="door">
+      <div class="door-panel-inner"></div>
+      <div class="knock-indicator" id="knockIndicator">
+        <div class="knock-dot"></div>
+        <div class="knock-dot"></div>
+        <div class="knock-dot"></div>
+      </div>
+      <div class="door-knob"></div>
+      <div class="door-peephole"></div>
+    </div>
+    <div class="door-text">— K N O C K —</div>
+    <div class="door-sub">click to enter</div>
+  </div>
+
+  <!-- ═══ ATMOSPHERE ═══ -->
+  <div class="smoke-layer" id="smokeLayer">
+    <div class="smoke smoke-1"></div>
+    <div class="smoke smoke-2"></div>
+    <div class="smoke smoke-3"></div>
+    <div class="smoke smoke-4"></div>
+  </div>
+
+  <!-- ═══ APP SHELL ═══ -->
+  <div id="app-shell" class="app-shell hidden">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <nav id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">— N o K —</div>
+        <div class="sidebar-tagline">Organized Operations</div>
+      </div>
+      <div class="sidebar-nav" id="sidebarNav">
+        <!-- Populated by JS -->
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-version">v 1 4 . 1</div>
+        <div class="sidebar-credit">an Oracle Vision</div>
+      </div>
+    </nav>
+
+    <!-- MOBILE HEADER -->
+    <header class="mobile-header" id="mobileHeader">
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="mobile-brand">— N o K —</div>
+      <div class="mobile-handle">@NoKafter3</div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="app" class="main-content">
+      <!-- Pages rendered here by router -->
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

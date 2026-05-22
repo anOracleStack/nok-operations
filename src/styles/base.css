@@ -1,0 +1,331 @@
+/* ═══════════════════════════════════════════════════════════════════
+   — N o K — BASE STYLES
+   Reset, body, atmospheric overlays
+   ═══════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dim) var(--navy-deep);
+}
+
+html::-webkit-scrollbar { width: 6px; }
+html::-webkit-scrollbar-track { background: var(--navy-deep); }
+html::-webkit-scrollbar-thumb {
+  background: var(--gold-dim);
+  border-radius: 3px;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: var(--lh-normal);
+  letter-spacing: 0.02em;
+  font-size: 15px;
+}
+
+/* ─── FILM GRAIN OVERLAY ─── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='0.5'/></svg>");
+  animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+  0%,100% { transform: translate(0,0); }
+  10% { transform: translate(-5%,-10%); }
+  30% { transform: translate(3%,-15%); }
+  50% { transform: translate(12%,9%); }
+  70% { transform: translate(-9%,4%); }
+  90% { transform: translate(-3%,11%); }
+}
+
+/* ─── VIGNETTE ─── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
+}
+
+/* ─── SMOKE ATMOSPHERE ─── */
+.smoke-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.smoke {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  animation: drift 30s ease-in-out infinite;
+}
+.smoke-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  top: -200px; left: -200px;
+  animation-duration: 35s;
+}
+.smoke-2 {
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, var(--burgundy) 0%, transparent 70%);
+  bottom: -300px; right: -200px;
+  animation-duration: 45s;
+  animation-delay: -10s;
+}
+.smoke-3 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--gold-dim) 0%, transparent 70%);
+  top: 40%; right: 10%;
+  opacity: 0.06;
+  animation-duration: 40s;
+  animation-delay: -20s;
+}
+.smoke-4 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--burgundy-deep) 0%, transparent 70%);
+  top: 60%; left: 20%;
+  opacity: 0.08;
+  animation-duration: 50s;
+  animation-delay: -5s;
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.1); }
+  66% { transform: translate(-20px, 30px) scale(0.95); }
+}
+
+/* ─── PRELOADER ─── */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--navy-deep);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  cursor: pointer;
+  transition: opacity 1.2s var(--ease-smooth), visibility 1.2s var(--ease-smooth);
+}
+#preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.door {
+  width: 200px;
+  height: 300px;
+  background: linear-gradient(180deg, #2a1a14 0%, var(--ink) 40%, #2a1a14 100%);
+  border: 2px solid var(--gold-dim);
+  border-radius: 10px 10px 3px 3px;
+  position: relative;
+  box-shadow:
+    0 0 60px rgba(201, 166, 107, 0.12),
+    inset 0 0 40px rgba(0,0,0,0.6);
+  transition: all 0.8s var(--ease-smooth);
+}
+.door-panel-inner {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 76%;
+  height: 68%;
+  border: 1px solid var(--gold-dim);
+  opacity: 0.25;
+}
+.door-knob {
+  position: absolute;
+  right: 16px; top: 50%;
+  transform: translateY(-50%);
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--gold);
+  animation: knob-glow 3s ease-in-out infinite;
+}
+.door-peephole {
+  position: absolute;
+  left: 50%; top: 22%;
+  transform: translateX(-50%);
+  width: 10px; height: 10px;
+  background: var(--navy-deep);
+  border: 1px solid var(--gold-dim);
+  border-radius: 50%;
+}
+@keyframes knob-glow {
+  0%, 100% { box-shadow: 0 0 12px var(--gold); }
+  50% { box-shadow: 0 0 28px var(--gold-bright); }
+}
+
+.knock-indicator {
+  position: absolute;
+  top: 35%; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.knock-indicator.show { opacity: 1; }
+.knock-dot {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0);
+}
+.knock-dot.active {
+  animation: knock-pulse 0.6s ease-out forwards;
+}
+.knock-dot:nth-child(2).active { animation-delay: 0.5s; }
+.knock-dot:nth-child(3).active { animation-delay: 0.65s; }
+@keyframes knock-pulse {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.8); opacity: 1; box-shadow: 0 0 20px var(--gold); }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+.door-text {
+  color: var(--gold);
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-wide);
+  opacity: 0.8;
+  animation: pulse-text 2.5s ease-in-out infinite;
+}
+.door-sub {
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-tight);
+  opacity: 0;
+  animation: fadeIn 2s ease 1s forwards;
+}
+@keyframes pulse-text {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+}
+@keyframes fadeIn {
+  to { opacity: 0.6; }
+}
+
+.door:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 80px rgba(201, 166, 107, 0.2), inset 0 0 40px rgba(0,0,0,0.6);
+}
+.door:hover .door-knob { box-shadow: 0 0 36px var(--gold-bright); }
+
+.door.opening {
+  transform: perspective(800px) rotateY(-30deg) scale(1.1);
+  opacity: 0;
+  box-shadow: 0 0 120px rgba(201, 166, 107, 0.4);
+}
+
+/* ─── UTILITY ─── */
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+/* ─── SELECTION ─── */
+::selection {
+  background: var(--burgundy);
+  color: var(--gold-bright);
+}
+
+/* ─── LINKS ─── */
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-smooth);
+}
+a:hover { color: var(--gold-bright); }
+
+/* ─── SCROLLBAR CONTAINER ─── */
+.main-content {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dim) transparent;
+}
+.main-content::-webkit-scrollbar { width: 4px; }
+.main-content::-webkit-scrollbar-track { background: transparent; }
+.main-content::-webkit-scrollbar-thumb {
+  background: var(--gold-dim);
+  border-radius: 2px;
+}
+
+/* ─── SHIMMER — LUXURY ACCENT ─── */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.brand-mark {
+  background: linear-gradient(
+    90deg,
+    var(--paper) 0%,
+    var(--gold-bright) 25%,
+    var(--paper) 50%,
+    var(--gold) 75%,
+    var(--paper) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* ─── CODE BLOCKS ─── */
+code, pre {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+}
+
+/* ─── STRONG/EM IN BODY ─── */
+strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ─── FOCUS STATES ─── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ─── SMOOTH PAGE TRANSITION ─── */
+.main-content {
+  view-transition-name: main-content;
+}
+
